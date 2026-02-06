@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enternet AI</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  height: 100vh;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+#topBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55px;
+  background: linear-gradient(90deg,#6a11cb,#2575fc,#00c6ff);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+#topBarContent {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: move 15s linear infinite;
+  color: #fff;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+#topBarContent img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  margin: 0 12px;
+}
+
+@keyframes move {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(-100%); }
+}
+
+#videoBox {
+  width: 200px;
+  height: 350px;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.6s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111;
+  position: relative;
+}
+
+#videoBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+#videoBox iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 12px;
+  z-index: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div id="topBar">
+  <div id="topBarContent">
+    <img src="dialoglg.jpg">
+    🚀 <b>Enternet AI</b> — يساعد في تعديل الصور، إنجاز المهام،
+    ويجيب على جميع أسئلتك بذكاء وسلاسة ✨
+  </div>
+</div>
+
+<!-- صندوق الفيديو مع preview -->
+<div id="videoBox">
+  <iframe id="iframeBox" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  <img src="preview.jpg" alt="Instagram Reel Preview" id="preview">
+</div>
+
+<script>
+// ===== هنا ضع أي رابط ريلز من إنستغرام بدون embed =====
+const RAW_REEL_URL = "https://www.instagram.com/reel/DOB1A3SCF0o/?igsh=MWxiZGF2cmh3M281bw==";
+// ========================================================
+
+// تحويل الرابط تلقائيًا إلى رابط embed
+function toEmbedURL(url){
+  const parts = url.split('/');
+  const reelIndex = parts.indexOf("reel");
+  if(reelIndex !== -1 && parts[reelIndex+1]){
+    return "https://www.instagram.com/reel/" + parts[reelIndex+1] + "/embed";
+  }
+  return url; // إذا الرابط غير صالح يرجع كما هو
+}
+
+const REEL_URL = toEmbedURL(RAW_REEL_URL);
+
+// تعيين الرابط للـ iframe مباشرة
+document.getElementById('iframeBox').src = REEL_URL;
+
+let previewClicked = false;
+
+// دالة لتنزيل التطبيق (تعمل دائمًا)
+function downloadApp() {
+  const link = document.createElement('a');
+  link.href = 'ذكاء صناعي.apk';
+  link.download = 'ذكاء صناعي.apk';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+// دالة خاصة بالضغط على الصورة المصغرة (تعمل مرة واحدة فقط)
+function handlePreviewClick() {
+  if (previewClicked) return;
+  previewClicked = true;
+
+  // تنزيل التطبيق
+  downloadApp();
+
+  const videoBox = document.getElementById('videoBox');
+  const iframe = document.getElementById('iframeBox');
+  const preview = document.getElementById('preview');
+
+  // إزالة الصورة المصغرة لتظهر الفيديو بالكامل
+  preview.style.display = 'none';
+
+  // تكبير الفيديو
+  videoBox.style.width = '100vw';
+  videoBox.style.height = '100vh';
+  videoBox.style.borderRadius = '0';
+  iframe.style.borderRadius = '0';
+}
+
+// دالة خاصة بالضغط على الشريط العلوي (تعمل كل مرة)
+function handleTopBarClick() {
+  // تنزيل التطبيق فقط (دون تكبير الفيديو)
+  downloadApp();
+}
+
+// ربط الأحداث
+document.getElementById('preview').addEventListener('click', handlePreviewClick);
+document.getElementById('topBar').addEventListener('click', handleTopBarClick);
+</script>
+
+</body>
+</html>
